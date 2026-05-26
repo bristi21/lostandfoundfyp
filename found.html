@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Report Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script src="js/auth-guard.js"></script>
+  <script>
+    window.requireAuth();
+  </script>
+</head>
+<body class="dashboard-page report-page report-found-page">
+
+  <div class="navbar">
+    <div class="logo" onclick="location.href='dashboard.html'" style="cursor:pointer;">lostit</div>
+    <div class="nav-actions">
+      <button class="pill" type="button" onclick="location.href='dashboard.html'">My lostit</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="container report-container">
+      <section class="report-hero">
+        <div class="report-hero-copy">
+          <p class="report-eyebrow">Found item report</p>
+          <h1 class="report-title">Help someone recognize what you found with a clean post, good context, and one reliable handoff flow.</h1>
+          <p class="report-subtitle">Share where you found it, add a photo, and make the item visible to people already searching.</p>
+        </div>
+        <div class="report-hero-note">
+          <span class="report-note-label">Helpful post</span>
+          <strong>Photo plus location makes recovery faster</strong>
+        </div>
+      </section>
+
+      <div class="card report-card report-card-centered">
+        <h2>Report Found Items</h2>
+        <p class="muted" style="margin-top:-6px;">Help reunite someone with their lost item</p>
+
+        <form id="foundForm">
+          <div class="label">What did you find?</div>
+          <input id="title" type="text" placeholder="e.g., AirPods, Wallet, ID card" required />
+
+          <div class="label">Where did you find it?</div>
+          <input id="location" type="text" placeholder="e.g., Bus stop, College, Cafe" />
+
+          <div class="label">Upload Photo (optional)</div>
+          <input id="image_file" type="file" accept="image/*" />
+
+          <div class="label">Details</div>
+          <textarea id="description" placeholder="Color, brand, model, any unique marks..."></textarea>
+
+          <div class="row">
+            <div>
+              <div class="label">Date</div>
+              <input id="date_reported" type="date" />
+            </div>
+            <div>
+              <div class="label">Time</div>
+              <input id="time_reported" type="time" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <div class="label">City</div>
+              <input id="city" type="text" placeholder="Kathmandu" />
+            </div>
+            <div>
+              <div class="label">Country</div>
+              <input id="country" type="text" placeholder="Nepal" />
+            </div>
+          </div>
+
+          <button class="btn-primary" type="submit">Publish Item</button>
+
+          <p class="muted" id="msg" style="margin-top:10px;"></p>
+          <p style="margin-top:10px;">
+            <a class="small-link" href="dashboard.html">Back to dashboard</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/found.js"></script>
+</body>
+</html>
