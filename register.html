@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - LostIt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-page">
+
+  <!-- TOP BAR -->
+  <div class="navbar">
+    <div class="logo">lostit</div>
+    <div class="nav-actions">
+      <button class="pill" type="button">Help</button>
+      <button class="pill" type="button" onclick="window.location.href='login.html'">Login</button>
+    </div>
+  </div>
+
+  <!-- PAGE BODY -->
+  <div class="page">
+    <div class="wrapper">
+
+      <!-- LEFT -->
+      <div class="left">
+        <h2>Create your account</h2>
+        <p class="auth-intro">Set up your profile once and get a faster, calmer way to report, search, and reconnect lost items.</p>
+
+        <div class="form-box">
+          <form id="registerForm">
+            <input type="text" id="name" placeholder="Full Name" required />
+            <input type="email" id="email" placeholder="Email" required />
+            <input type="password" id="password" placeholder="Password" required />
+
+            <p id="msg" class="small-text" style="margin-bottom:10px;"></p>
+
+            <button class="btn-primary" type="submit">Sign Up</button>
+
+            <p class="small-text">
+              Already have an account?
+              <a href="login.html">Login</a>
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="right">
+        <h3>Why create an account?</h3>
+        <ul>
+          <li>Report lost items instantly</li>
+          <li>Track items and claims</li>
+          <li>Get AI-based match suggestions</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/register.js"></script>
+</body>
+</html>
