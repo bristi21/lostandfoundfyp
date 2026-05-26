@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Report Lost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script src="js/auth-guard.js"></script>
+  <script>
+    window.requireAuth();
+  </script>
+</head>
+<body class="dashboard-page report-page report-lost-page">
+
+  <div class="navbar">
+    <div class="logo" onclick="location.href='dashboard.html'" style="cursor:pointer;">lostit</div>
+    <div class="nav-actions">
+      <button class="pill" type="button" onclick="location.href='dashboard.html'">My lostit</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="container report-container">
+      <section class="report-hero">
+        <div class="report-hero-copy">
+          <p class="report-eyebrow">Lost item report</p>
+          <h1 class="report-title">Describe what went missing and publish a clear report that people can actually recognize.</h1>
+          <p class="report-subtitle">Add details, upload a photo if you have one, and let the dashboard surface only exact item matches.</p>
+        </div>
+        <div class="report-hero-note">
+          <span class="report-note-label">Best practice</span>
+          <strong>Specific details improve match quality</strong>
+        </div>
+      </section>
+
+      <div class="report-grid">
+        <div class="card report-card">
+          <h2>Publish a lost item in lostit</h2>
+
+          <form id="lostForm">
+            <div class="label">What have you lost?</div>
+            <input id="title" type="text" placeholder="e.g., Wallet, Phone, Passport" required />
+
+            <div class="label">Upload Photo (optional)</div>
+            <input id="image_file" type="file" accept="image/*" />
+
+            <div class="label">Anything else to share?</div>
+            <textarea id="description" placeholder="Color, brand, model, unique marks, serial number..."></textarea>
+
+            <div class="label">Additional information on loss location</div>
+            <input id="location" type="text" placeholder="e.g., Jhamsikhel, Patan" />
+
+            <div class="row">
+              <div>
+                <div class="label">Date</div>
+                <input id="date_reported" type="date" />
+              </div>
+              <div>
+                <div class="label">Time</div>
+                <input id="time_reported" type="time" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <div class="label">City</div>
+                <input id="city" type="text" placeholder="Lalitpur" />
+              </div>
+              <div>
+                <div class="label">Country</div>
+                <input id="country" type="text" placeholder="Nepal" />
+              </div>
+            </div>
+
+            <button class="btn-primary" type="submit">Publish Item</button>
+
+            <p class="muted" id="msg" style="margin-top:10px;"></p>
+            <p style="margin-top:10px;">
+              <a class="small-link" href="dashboard.html">Back to dashboard</a>
+            </p>
+          </form>
+        </div>
+
+        <div class="card helpbox report-help-card">
+          <h3>Steps to return a lost item</h3>
+          <ol style="margin:10px 0 0 18px; color:#333;">
+            <li>Fill out the form.</li>
+            <li>Check your dashboard for AI matches.</li>
+            <li>Contact the possible owner or submit a claim.</li>
+          </ol>
+          <p class="muted" style="margin-top:12px;">
+            Tip: Exact matching only works when brand, color, and model details are clear.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/lost.js"></script>
+</body>
+</html>
