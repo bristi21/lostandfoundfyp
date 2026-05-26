@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account - LostIt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth-guard.js"></script>
+  <script>
+    window.requireAuth();
+  </script>
+</head>
+<body class="dashboard-page account-theme">
+  <div class="navbar">
+    <div class="logo" onclick="window.location.href='dashboard.html'" style="cursor:pointer;">lostit</div>
+    <div class="nav-actions">
+      <div class="nav-profile" id="accountNavProfile">
+        <div class="nav-profile-avatar" id="accountNavAvatar">U</div>
+        <div class="nav-profile-text">
+          <div class="nav-profile-name" id="accountNavName"></div>
+          <div class="nav-profile-email" id="accountNavEmail"></div>
+        </div>
+      </div>
+      <button class="pill" type="button" onclick="window.location.href='dashboard.html'">My lostit</button>
+      <button class="pill danger" id="accountLogoutBtn" type="button">Logout</button>
+    </div>
+  </div>
+
+  <div class="page account-page">
+    <div class="container account-container">
+      <section class="account-hero">
+        <div class="account-hero-copy">
+          <p class="account-eyebrow">Profile settings</p>
+          <h1 class="account-title">Keep your details current so reports, claims, and updates stay personal and easy to manage.</h1>
+        </div>
+        <div class="account-hero-note">
+          <span class="account-note-label">Workspace</span>
+          <strong>Everything in one calm place</strong>
+        </div>
+      </section>
+
+      <section class="account-card">
+        <div class="account-header">
+          <div>
+            <h2 class="account-name" id="accountName"></h2>
+            <p class="account-email" id="accountEmail"></p>
+          </div>
+          <div class="account-avatar-large" id="accountAvatarLarge">U</div>
+        </div>
+
+        <form class="account-form" id="accountForm">
+          <div class="account-field account-field-full">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" type="text" />
+          </div>
+
+          <div class="account-grid">
+            <div class="account-field">
+              <label for="email">Email</label>
+              <input id="email" type="email" />
+            </div>
+            <div class="account-field">
+              <label for="phone">Phone</label>
+              <input id="phone" type="text" placeholder="Add a phone number" />
+            </div>
+          </div>
+
+          <div class="account-field account-field-full">
+            <label for="language">Language</label>
+            <select id="language">
+              <option>English</option>
+              <option>Nepali</option>
+              <option>Hindi</option>
+            </select>
+          </div>
+
+          <div class="account-divider"></div>
+
+          <h3 class="account-section-title">Address Information</h3>
+
+          <div class="account-field account-field-full">
+            <label for="streetAddress">Street Address</label>
+            <input id="streetAddress" type="text" placeholder="Start typing to search and select your address..." />
+          </div>
+
+          <div class="account-grid">
+            <div class="account-field">
+              <label for="city">City</label>
+              <input id="city" type="text" placeholder="Kathmandu" />
+            </div>
+            <div class="account-field">
+              <label for="country">Country</label>
+              <input id="country" type="text" placeholder="Nepal" />
+            </div>
+          </div>
+
+          <div class="account-actions">
+            <p class="account-message" id="accountMessage"></p>
+            <button class="btn-primary account-save-btn" type="submit">Save Changes</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/account.js"></script>
+</body>
+</html>
