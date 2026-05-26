@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - LostIt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth-guard.js"></script>
+  <script>
+    window.requireAuth();
+  </script>
+</head>
+
+<body class="dashboard-page">
+  <!-- TOP BAR -->
+  <div class="navbar">
+    <div class="logo" onclick="window.location.href='dashboard.html'" style="cursor:pointer;">lostit</div>
+    <div class="nav-actions">
+      <div class="nav-profile" id="navProfile" onclick="window.location.href='account.html'" style="cursor:pointer;">
+        <div class="nav-profile-avatar" id="profileAvatar">U</div>
+        <div class="nav-profile-text">
+          <div class="nav-profile-name" id="profileName"></div>
+          <div class="nav-profile-email" id="profileEmail"></div>
+        </div>
+      </div>
+      <div class="notification-wrap">
+        <button class="notification-btn" id="notificationBtn" type="button" aria-label="Notifications" aria-expanded="false">
+          <svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notification-badge" id="notificationBadge" hidden>0</span>
+        </button>
+        <div class="notification-panel" id="notificationPanel" hidden>
+          <div class="notification-panel-header">
+            <strong>Notifications</strong>
+            <button class="notification-clear" id="notificationClearBtn" type="button">Mark read</button>
+          </div>
+          <div class="notification-list" id="notificationList"></div>
+        </div>
+      </div>
+      <button class="pill" type="button" onclick="window.location.href='lost.html'">Report Lost</button>
+      <button class="pill" type="button" onclick="window.location.href='found.html'">Report Found</button>
+      <button class="pill danger" id="logoutBtn" type="button">Logout</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="container">
+      <section class="home-hero">
+        <div class="home-hero-copy">
+          <p class="home-hero-eyebrow">Your lostit home</p>
+          <h1 class="home-hero-title">Track reports, search faster, and reconnect items with people.</h1>
+          <p class="home-hero-text">Use your feed to review lost and found posts, filter by type, and quickly claim possible matches.</p>
+        </div>
+        <div class="home-stats">
+          <article class="home-stat-card">
+            <span class="home-stat-label">Visible posts</span>
+            <strong class="home-stat-value" id="visibleCount">0</strong>
+          </article>
+          <article class="home-stat-card">
+            <span class="home-stat-label">Open items</span>
+            <strong class="home-stat-value" id="openCount">0</strong>
+          </article>
+          <article class="home-stat-card">
+            <span class="home-stat-label">Your profile</span>
+            <strong class="home-stat-value" id="profileShort">-</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="feed-topbar">
+        <div class="feed-search-wrap">
+          <label class="search-label" for="searchInput">Search your lost or found item</label>
+          <input id="searchInput" class="feed-search-input" type="search" placeholder="Search by title, description, or location" />
+          <p class="feed-search-note">Browse by keywords, place names, or item details to narrow the feed instantly.</p>
+        </div>
+      </section>
+
+      <div class="card home-feed-card" style="margin-top:16px;">
+        <div class="card-header">
+          <h2 style="margin:0;">All Items</h2>
+
+          <div class="filters">
+            <button class="chip active" id="filterAll" type="button">All</button>
+            <button class="chip" id="filterLost" type="button">Lost</button>
+            <button class="chip" id="filterFound" type="button">Found</button>
+          </div>
+        </div>
+
+        <p id="status" class="small-text">Loading...</p>
+        <div id="itemsList" class="items-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
