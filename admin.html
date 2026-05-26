@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel - LostIt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth-guard.js"></script>
+  <script>
+    window.requireAuth({ adminOnly: true });
+  </script>
+</head>
+<body class="dashboard-page admin-theme">
+  <div class="navbar admin-navbar">
+    <div class="logo" onclick="window.location.href='dashboard.html'" style="cursor:pointer;">lostit</div>
+    <div class="nav-actions">
+      <div class="nav-profile admin-nav-profile">
+        <div class="nav-profile-avatar" id="adminAvatar">A</div>
+        <div class="nav-profile-text">
+          <div class="nav-profile-name">Admin Panel</div>
+          <div class="nav-profile-email" id="adminInfo"></div>
+        </div>
+      </div>
+      <button class="pill" type="button" onclick="window.location.href='dashboard.html'">User Home</button>
+      <button class="pill danger" type="button" onclick="localStorage.removeItem('token'); localStorage.removeItem('user'); window.location.href='login.html';">Logout</button>
+    </div>
+  </div>
+
+  <div class="page admin-page">
+    <div class="container admin-container">
+      <section class="admin-hero">
+        <div>
+          <p class="admin-eyebrow">Control Center</p>
+          <h1>Manage reports, claims, and item status in one place.</h1>
+          <p class="admin-subtitle">Review everything across lostit, resolve cases faster, and keep the platform organized.</p>
+        </div>
+        <div class="admin-summary-card">
+          <div class="admin-summary-label">Live overview</div>
+          <div id="adminStatus" class="admin-summary-value">Loading...</div>
+        </div>
+      </section>
+
+      <section class="admin-board">
+        <div id="adminItems" class="admin-items"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
