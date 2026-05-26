@@ -25,7 +25,17 @@ const streetAddressInput = document.getElementById("streetAddress");
 const cityInput = document.getElementById("city");
 const countryInput = document.getElementById("country");
 
-const storedProfile = JSON.parse(localStorage.getItem("accountProfile") || "{}");
+function readJsonStorage(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+const profileStorageId = user?.id || user?.email || "guest";
+const profileStorageKey = `accountProfile:${profileStorageId}`;
+const storedProfile = readJsonStorage(profileStorageKey);
 const mergedProfile = {
   fullName: user?.name || "",
   email: user?.email || "",
@@ -74,7 +84,7 @@ accountForm.addEventListener("submit", (e) => {
     country: countryInput.value.trim()
   };
 
-  localStorage.setItem("accountProfile", JSON.stringify(nextProfile));
+  localStorage.setItem(profileStorageKey, JSON.stringify(nextProfile));
   localStorage.setItem(
     "user",
     JSON.stringify({
