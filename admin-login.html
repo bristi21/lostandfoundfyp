@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login - LostIt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="auth-page">
+
+  <div class="navbar">
+    <div class="logo">lostit</div>
+    <div class="nav-actions">
+      <button class="pill" type="button">Help</button>
+      <button class="pill" type="button" onclick="window.location.href='login.html'">Login</button>
+      <button class="pill" type="button" onclick="window.location.href='admin-login.html'">Login as Admin</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="wrapper">
+
+      <div class="left">
+        <h2>Sign in as admin</h2>
+        <p class="auth-intro">Access the review workspace for reports, claims, and moderation tasks with the same visual flow as the dashboard.</p>
+
+        <div class="form-box">
+          <form id="adminLoginForm">
+            <input type="email" id="email" placeholder="Admin Email" required />
+            <input type="password" id="password" placeholder="Password" required />
+
+            <a class="small-link" href="login.html">
+              Back to normal login
+            </a>
+
+            <p id="msg" class="small-text" style="margin:10px 0;"></p>
+
+            <button class="btn-primary" type="submit">Sign In as Admin</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="right">
+        <h3>Admin access</h3>
+        <ul>
+          <li>Review lost and found reports</li>
+          <li>Monitor claims and platform activity</li>
+          <li>Manage admin-only actions securely</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/admin-login.js"></script>
+</body>
+</html>
