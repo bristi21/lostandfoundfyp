@@ -1,5 +1,6 @@
 const form = document.getElementById("lostForm");
 const msg = document.getElementById("msg");
+const API_BASE = window.LOSTIT_API_BASE || "";
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -32,7 +33,7 @@ form.addEventListener("submit", async (e) => {
   }
 
   try {
-    const res = await fetch("http://localhost:5000/api/items", {
+    const res = await fetch(`${API_BASE}/api/items`, {
       method: "POST",
       body: payload,
     });

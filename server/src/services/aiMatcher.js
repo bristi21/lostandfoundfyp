@@ -1,6 +1,9 @@
 const fs = require("fs/promises");
 
-const AI_SERVICE_URL = process.env.AI_SERVICE_URL || "http://localhost:8000";
+const rawAiServiceUrl = process.env.AI_SERVICE_URL || "http://localhost:8000";
+const AI_SERVICE_URL = /^https?:\/\//i.test(rawAiServiceUrl)
+  ? rawAiServiceUrl
+  : `http://${rawAiServiceUrl}`;
 const MATCH_THRESHOLD = Number(process.env.AI_MATCH_THRESHOLD || 0.7);
 const AI_REQUEST_TIMEOUT_MS = Number(process.env.AI_REQUEST_TIMEOUT_MS || 12000);
 

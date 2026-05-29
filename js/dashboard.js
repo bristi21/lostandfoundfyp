@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000";
+const API_BASE = window.LOSTIT_API_BASE || "";
 
 const statusEl = document.getElementById("status");
 const itemsListEl = document.getElementById("itemsList");

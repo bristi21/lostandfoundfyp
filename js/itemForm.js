@@ -1,4 +1,5 @@
 const form = document.getElementById("itemForm");
+const API_BASE = window.LOSTIT_API_BASE || "";
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -23,7 +24,7 @@ form.addEventListener("submit", async (e) => {
   };
 
   try {
-    const res = await fetch("http://127.0.0.1:5000/api/items", {
+    const res = await fetch(`${API_BASE}/api/items`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)

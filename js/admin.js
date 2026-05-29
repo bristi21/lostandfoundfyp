@@ -1,4 +1,4 @@
-const API = "http://localhost:5000";
+const API = window.LOSTIT_API_BASE || "";
 
 const session = window.readStoredSession ? window.readStoredSession() : null;
 const token = session?.token || null;
